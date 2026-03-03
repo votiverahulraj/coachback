@@ -1,0 +1,23 @@
+{
+  "files": {
+    "main.css": "/static/css/main.7660501a.css",
+    "main.js": "/static/js/main.e44eea65.js",
+    "static/media/hero-section.jpg": "/static/media/hero-section.9fc0acf00f70f9341aac.jpg",
+    "static/media/team-4-800x800.jpg": "/static/media/team-4-800x800.99c612eb60728a5aeeb0.jpg",
+    "static/media/Ghouraf.png": "/static/media/Ghouraf.08694d605addf4b79316.png",
+    "static/media/flatmate1.jpg": "/static/media/flatmate1.ed4e296224d1cedd682f.jpg",
+    "static/media/flatmate2.jpg": "/static/media/flatmate2.e23a4a81ec8a35ec403f.jpg",
+    "static/media/flatmate3.jpg": "/static/media/flatmate3.a5a5fee522feda44d11c.jpg",
+    "static/media/houseImg.png": "/static/media/houseImg.328e892bb414117b7562.png",
+    "static/media/buy.jpg": "/static/media/buy.03b1fdc4932a6b6f83e9.jpg",
+    "static/media/propertyImg.png": "/static/media/propertyImg.1b3b57b33c17a55d14b9.png",
+    "static/media/team.png": "/static/media/team.8c91487b0ed5b87ad634.png",
+    "static/media/promote.png": "/static/media/promote.2beaddf9172ef61bf595.png",
+    "static/media/rent.png": "/static/media/rent.8e68f2afeb6416953df9.png",
+    "index.html": "/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.7660501a.css",
+    "static/js/main.e44eea65.js"
+  ]
+}

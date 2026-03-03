@@ -1,0 +1,39 @@
+[33m3438b75[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{0}: reset: moving to origin/main
+[33m120c817[m HEAD@{1}: commit (merge): merge
+[33m47d4ba7[m HEAD@{2}: reset: moving to HEAD
+[33m47d4ba7[m HEAD@{3}: reset: moving to HEAD
+[33m47d4ba7[m HEAD@{4}: reset: moving to HEAD
+[33m47d4ba7[m HEAD@{5}: reset: moving to HEAD
+[33m47d4ba7[m HEAD@{6}: reset: moving to HEAD
+[33m47d4ba7[m HEAD@{7}: commit: update server code
+[33ma17dfef[m[33m ([m[1;31morigin/rahulraj[m[33m)[m HEAD@{8}: pull origin rahulraj: Fast-forward
+[33mad9dc7f[m[33m ([m[1;31morigin/nilesh[m[33m)[m HEAD@{9}: pull origin main: Fast-forward
+[33mc1a3316[m HEAD@{10}: pull origin main: Fast-forward
+[33mf0ee164[m HEAD@{11}: pull origin main: Fast-forward
+[33m2b34b2f[m HEAD@{12}: pull origin main: Fast-forward
+[33m5ee2055[m HEAD@{13}: pull origin main: Fast-forward
+[33m3505c04[m HEAD@{14}: pull origin main: Fast-forward
+[33m79fdba4[m HEAD@{15}: pull origin main: Fast-forward
+[33m02935b4[m HEAD@{16}: pull origin main: Fast-forward
+[33m6f37ab8[m HEAD@{17}: pull origin main: Fast-forward
+[33mbaf7edd[m HEAD@{18}: pull origin main: Fast-forward
+[33m2909be4[m HEAD@{19}: pull origin main: Fast-forward
+[33m2aed5c8[m HEAD@{20}: pull origin main: Fast-forward
+[33me125708[m HEAD@{21}: pull origin main: Fast-forward
+[33mb545c24[m HEAD@{22}: pull origin main: Fast-forward
+[33maceffb5[m HEAD@{23}: pull origin main: Fast-forward
+[33m04508c9[m HEAD@{24}: pull origin main: Fast-forward
+[33m198105d[m HEAD@{25}: pull origin main: Fast-forward
+[33mafad81d[m HEAD@{26}: pull origin main: Fast-forward
+[33mfc4ea9a[m HEAD@{27}: pull origin main: Fast-forward
+[33m82351db[m HEAD@{28}: pull origin main: Fast-forward
+[33mf15a267[m HEAD@{29}: pull origin main: Fast-forward
+[33m186f312[m HEAD@{30}: pull origin main: Fast-forward
+[33m0d70762[m HEAD@{31}: pull origin main: Fast-forward
+[33m0a7fff0[m HEAD@{32}: pull origin main: Fast-forward
+[33m1345976[m HEAD@{33}: pull origin main: Fast-forward
+[33mf0e4aa0[m HEAD@{34}: pull origin main: Fast-forward
+[33m10ec684[m HEAD@{35}: pull origin main: Fast-forward
+[33mff6aab9[m HEAD@{36}: pull origin main: Fast-forward
+[33m9116afc[m HEAD@{37}: pull origin main: Fast-forward
+[33m45f6b7a[m HEAD@{38}: pull origin main: Fast-forward
