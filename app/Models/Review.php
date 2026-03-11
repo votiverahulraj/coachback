@@ -7,6 +7,7 @@ use App\Models\Coach;
 
 class Review extends Model
 {
+
     protected $table = 'review';
 
     // public function coach()

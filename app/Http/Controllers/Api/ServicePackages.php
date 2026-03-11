@@ -7,6 +7,7 @@ use App\Models\BookingPackages;
 use App\Models\User;
 use App\Models\Transaction;
 use App\Http\Controllers\Controller;
+use Exception;
 use App\Models\master_cancellation_policy;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
@@ -193,16 +194,26 @@ class ServicePackages extends Controller
 
             // STEP 2: Assign package to specific dates (future sessions only)
             $today = now()->toDateString();
-                       if ((int)$request->availabilityid === 31) {
+            if ((int)$request->availabilityid === 31) {
                 $sessionDates = json_decode($request->session_dates, true);
-                foreach ($sessionDates as $date => $times) {
 
-                    SpecificDate::create([
-                        'availablity_id'   => 31,
-                        'package_id'       => $package->id,
-                        'session_dates'    => $date,
-                        'time_slots'       => json_encode($times), // encode only here
-                        'max_participants' => $request->max_participants
+                if (!empty($sessionDates) && is_array($sessionDates)) {
+
+                    foreach ($sessionDates as $date => $data) {
+
+                        SpecificDate::create([
+                            'availablity_id'   => 31,
+                            'package_id'       => $package->id,
+                            'session_dates'    => $date,
+                            'time_slots'       => json_encode($data['times']),
+                            'max_participants' => $data['max_participants'] ?? null
+                        ]);
+                    }
+
+                } else {
+                    return response()->json([
+                        'status' => 'error',
+                        'message' => 'Session Dates value not Exists'
                     ]);
                 }
 
@@ -270,8 +281,8 @@ class ServicePackages extends Controller
                         'message' => 'Weekday must be valid JSON object',
                     ], 422);
                 }
-
-                $duration = (int) $request->session_duration;
+				
+                $duration = (int) $request->session_duration_minutes;
 
                 if ($duration <= 0) {
                     return response()->json([
@@ -339,7 +350,7 @@ class ServicePackages extends Controller
                     'availability_id'=> 33,
                     'package_id'=>$package->id,
                     'response_time'=>$request->response_time,
-                    'instructions_clients'=>$request->instructions_for_clients
+                    'instructions_clients'=>$request->instructions_clients
                 ]);
                 OnDemond::where('package_id', $package->id)
                     ->pluck('availability_id')
@@ -355,7 +366,7 @@ class ServicePackages extends Controller
                 }
                 SpecificDate::where('package_id', $package->id)->delete();
             }
-
+			$daterange = $package->dateRange->first();
             // STEP 3: Update package with the availability_id from specific dates
             // (Get the first matching availability_id that has a future session assigned to this package)
             DB::commit();
@@ -376,7 +387,9 @@ class ServicePackages extends Controller
             return response()->json([
                 'status' => true,
                 'message' => 'Service package added successfully',
-                'data' => $package
+                'data' => $package,
+				'Specific date' => $package->specificDates,
+                'Date Range'=>$daterange->weeklyAvailability??[]
             ]);
         } catch (Exception $e) {
             DB::rollBack();
@@ -450,7 +463,7 @@ class ServicePackages extends Controller
         }
     }
 
-	        public function updateServicePackage(Request $request)
+	    public function updateServicePackage(Request $request)
     {
         DB::beginTransaction();
 
@@ -467,7 +480,7 @@ class ServicePackages extends Controller
 
             $validated = $request->validate([
                 'package_id'     => 'required|integer|exists:user_service_packages,id',
-                'availabilityid' => 'required|integer|in:31,32',
+                'availabilityid' => 'required|integer|in:31,32,33',
             ]);
 
             $package = UserServicePackage::where('id', $validated['package_id'])
@@ -590,25 +603,32 @@ class ServicePackages extends Controller
                 |--------------------------------------------------------------------------
                 */
                     
-                foreach ($sessionData as  $slots) {
-                    $session_dates = json_decode($slots, true);
-                    
-                    foreach($session_dates as $date=>$times){
+                 $sessionDates = json_decode($request->session_dates, true);
+
+                if (!empty($sessionDates) && is_array($sessionDates)) {
+
+                    foreach ($sessionDates as $date => $data) {
+
                         SpecificDate::updateOrCreate(
                             [
-                                'package_id'    => $package->id,
+                                'package_id' => $package->id,
                                 'session_dates' => $date
                             ],
                             [
                                 'availablity_id'   => 31,
-                                'time_slots'       => json_encode($times),
-                                'max_participants' => $request->max_participants
+                                'time_slots'       => json_encode($data['times']),
+                                'max_participants' => $data['max_participants'] ?? null
                             ]
                         );
-                    }
-                }
 
-                $package->update(['availability_id' => 31]);
+                    }
+
+                } else {
+                    return response()->json([
+                        'status' => 'error',
+                        'message' => 'Session Dates value not Selected'
+                    ]);
+                }
             }
 
             /*
@@ -644,7 +664,7 @@ class ServicePackages extends Controller
                     ], 422);
                 }
 
-                $duration = (int) $request->session_duration;
+                $duration = (int) $request->session_minutes;
 
                 if ($duration <= 0) {
                     return response()->json([
@@ -695,8 +715,6 @@ class ServicePackages extends Controller
                 WeeklyAvailability::where('date_range_id', $dateRange->id)
                     ->whereNotIn('days', $incomingDays)
                     ->delete();
-
-                $package->update(['availability_id' => 32]);
             }
 
             if($newAvailability === 33){
@@ -711,13 +729,16 @@ class ServicePackages extends Controller
                             ]
                         );
             }
-
+            $package->update(['availability_id' => $request->availabilityid]);
+			$daterange = $package->dateRange->first();	
             DB::commit();
 
             return response()->json([
                 'status'  => true,
                 'message' => 'Service package updated successfully.',
-                'data'    => $package
+                'data'    => $package,
+				'Specific date' => $package->specificDates,
+                'Date Range'=>$daterange->weeklyAvailability??[]
             ]);
         } catch (\Exception $e) {
 

@@ -354,11 +354,10 @@ class ReviewController extends Controller
 
 
             // Get coach id safely
-            $review = Review::where('id', $id)->select('coach_id')->first();
-
+            $reviewdelete = Review::where('id', $id)->first();
 
             // Get coach name safely
-            $coach = User::where('id', $review->coach_id)
+            $coach = User::where('id', $reviewdelete->coach_id)
                 ->select('id', 'first_name', 'last_name')
                 ->first();
 
@@ -376,7 +375,8 @@ class ReviewController extends Controller
             //     "Review deleted for Coach {$coach_full_name}" // description
             // );
 
-            $review->delete();
+            $reviewdelete->is_deleted = 1;
+            $reviewdelete->save();
 
 
             return response()->json([
@@ -391,12 +391,6 @@ class ReviewController extends Controller
             ], 500);
         }
     }
-
-
-
-
-
-
 
     // Coach review
 
